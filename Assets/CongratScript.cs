@@ -1,6 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class CongratScript : MonoBehaviour
 {
@@ -14,7 +14,6 @@ public class CongratScript : MonoBehaviour
 
     private int CurrentText;
     
-    // Start is called before the first frame update
     void Start()
     {
         TimeToNextText = 0.0f;
@@ -22,15 +21,14 @@ public class CongratScript : MonoBehaviour
         
         RotatingSpeed = 1.0f;
 
+        TextToDisplay = new List<string>();
         TextToDisplay.Add("Congratulation");
         TextToDisplay.Add("All Errors Fixed");
 
         Text.text = TextToDisplay[0];
-        
         SparksParticles.Play();
     }
 
-    // Update is called once per frame
     void Update()
     {
         TimeToNextText += Time.deltaTime;
@@ -43,10 +41,9 @@ public class CongratScript : MonoBehaviour
             if (CurrentText >= TextToDisplay.Count)
             {
                 CurrentText = 0;
-
-
-                Text.text = TextToDisplay[CurrentText];
+                //todo check
             }
+            Text.text = TextToDisplay[CurrentText];
         }
     }
 }
